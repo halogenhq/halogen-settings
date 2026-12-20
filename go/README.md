@@ -4,10 +4,10 @@ Typed groups of settings for a [Halogen](https://github.com/halogenhq/halogen) p
 
 ## Installation
 
-The module has no release yet, so add it from its repository:
+The module has no release yet. It requires Halogen 0.5.0, which is on Halogen's `release/0.5` until its release, and Laravel for Go 0.4. Add it at the commit of its own `release/0.5`, since `go get` takes no branch with a slash in its name:
 
 ```shell
-go get github.com/halogenhq/halogen-settings/go@main
+go get "github.com/halogenhq/halogen-settings/go@$(git ls-remote https://github.com/halogenhq/halogen-settings release/0.5 | cut -f1)"
 ```
 
 List the plugin on the panel. It brings the `halogen_settings` table's migration, which `migrate` runs with yours:
@@ -80,7 +80,7 @@ client := gateway.New(payments.Provider, payments.APIKey.Expose())
 
 | github.com/halogenhq/halogen-settings/go | halogenhq.dev/halogen |
 |---|---|
-| unreleased | v0.0.0-20261217161603-64d887f04b23 |
+| unreleased | v0.0.0-20261220143132-b823534b03fc |
 
 The `compatibility` workflow runs the [plugin directory](https://github.com/halogenhq/plugins)'s check on the version that `go.mod` requires.
 

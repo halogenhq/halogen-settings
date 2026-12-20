@@ -4,15 +4,15 @@ Typed groups of settings for a [Halogen](https://github.com/halogenhq/halogen) p
 
 ## Installation
 
-The crate has no release yet. It requires Halogen 0.5.0, which is on Halogen's `main` until its release, so add the crate from its repository, and Halogen from the commit that the crate's own manifest pins, in your application's `Cargo.toml`:
+The crate has no release yet. It requires Halogen 0.5.0, which is on Halogen's `release/0.5` until its release, and laravel-rust 0.4. Add the crate from its repository, and Halogen from the commit that the crate's own manifest pins, in your application's `Cargo.toml`:
 
 ```toml
 [dependencies]
-halogen-settings = { git = "https://github.com/halogenhq/halogen-settings" }
+halogen-settings = { git = "https://github.com/halogenhq/halogen-settings", branch = "release/0.5" }
 
 [patch.crates-io]
-halogen = { git = "https://github.com/halogenhq/halogen", rev = "64d887f04b23edccc72978e1589dd59931498768" }
-halogen-react = { git = "https://github.com/halogenhq/halogen", rev = "64d887f04b23edccc72978e1589dd59931498768" }
+halogen = { git = "https://github.com/halogenhq/halogen", rev = "d5ae017259feea6503389554127b997217e74816" }
+halogen-react = { git = "https://github.com/halogenhq/halogen", rev = "d5ae017259feea6503389554127b997217e74816" }
 ```
 
 Add the plugin to the panel, in `src/admin/mod.rs`. It brings the `halogen_settings` table's migration, which `migrate` runs with yours:
@@ -109,7 +109,7 @@ let client = Gateway::new(&payments.provider, payments.api_key.expose());
 |---|---|
 | 0.5 | 0.1 |
 
-Until Halogen 0.5.0 is on crates.io, the crate builds on the commit of Halogen's `main` that its manifest pins, and the `compatibility` workflow's check of the [plugin directory](https://github.com/halogenhq/plugins), which takes Halogen's releases, waits for it.
+Until Halogen 0.5.0 is on crates.io, the crate builds on the commit of Halogen's `release/0.5` that its manifest pins, and the `compatibility` workflow's check of the [plugin directory](https://github.com/halogenhq/plugins), which takes Halogen's releases, waits for it.
 
 ## Development
 

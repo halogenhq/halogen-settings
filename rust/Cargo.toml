@@ -19,14 +19,14 @@ include = ["/src", "/database", "/build.rs", "/README.md", "/LICENSE"]
 database-sqlite = ["laravel-rust/database-sqlite"]
 
 [dependencies]
-halogen = { version = "0.5.0-dev.0", default-features = false }
+halogen = { version = "0.5.0", default-features = false }
 laravel-rust = { version = "0.4.0", default-features = false }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 
 [dev-dependencies]
-halogen = { version = "0.5.0-dev.0", default-features = false, features = ["contract-checks"] }
-halogen-react = "0.5.0-dev.0"
+halogen = { version = "0.5.0", default-features = false, features = ["contract-checks"] }
+halogen-react = "0.5.0"
 # The JSON Schema of a plain serde struct in a group, which a test derives as an application does.
 schemars = { version = "1.2.3", default-features = false, features = ["derive", "std"] }
 # The drivers of the tests, which run on SQLite, or on the database that `DATABASE_URL` names.
@@ -37,9 +37,3 @@ features = ["database-sqlite"]
 
 [package.metadata.cargo-machete.renamed]
 laravel-rust = "laravel"
-
-# Halogen 0.5.0-dev.0 is a commit of `release/0.5`, which crates.io doesn't have: the crate builds it from its
-# repository until it requires Halogen 0.5.0.
-[patch.crates-io]
-halogen = { git = "https://github.com/halogenhq/halogen", rev = "47c2a36d374e32ed2ad3f83c45e20cdaaf7d00f3" }
-halogen-react = { git = "https://github.com/halogenhq/halogen", rev = "47c2a36d374e32ed2ad3f83c45e20cdaaf7d00f3" }

@@ -125,8 +125,8 @@ jobs:
             echo "patched=false" >> "$GITHUB_OUTPUT"
           fi
 
-  # What crates.io gets, the packaged crate, builds. A package leaves `[patch]` out and builds on crates.io's releases, so
-  # it waits for the Halogen release that the crate requires.
+  # What crates.io gets, the packaged crate, builds. A package leaves `[patch]` out and builds on crates.io's releases,
+  # so it waits for the Halogen release that the crate requires.
   package:
     needs: manifest
     if: needs.manifest.outputs.patched == 'false'
